@@ -55,48 +55,100 @@
             transition: opacity 0.5s ease; /* Ensure smooth transitions if needed */
         }
 
-        /* Upload Button - Restored & Elegant */
-        .upload-wrapper {
-            margin-top: 20px;
-            pointer-events: auto;
-            text-align: center;
-            transition: opacity 0.5s ease; /* Add transition for smooth hiding */
-        }
-        .upload-btn {
-            background: rgba(20, 20, 20, 0.6); 
-            border: 1px solid rgba(212, 175, 55, 0.4); 
-            color: #d4af37; 
-            padding: 10px 25px; 
-            cursor: pointer; 
-            text-transform: uppercase; 
-            letter-spacing: 3px; 
-            font-size: 10px;
-            transition: all 0.4s;
-            display: inline-block;
-            backdrop-filter: blur(5px);
-        }
-        .upload-btn:hover { 
-            background: #d4af37; 
-            color: #000; 
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.5);
-        }
-        .hint-text {
-            color: rgba(212, 175, 55, 0.5);
-            font-size: 9px;
-            margin-top: 8px;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
-
-        #file-input { display: none; }
-
         /* Webcam feedback */
         #webcam-wrapper {
-            position: absolute; bottom: 40px; right: 40px;
-            width: 120px; height: 90px;
-            border: 1px solid rgba(255,255,255,0.1);
-            overflow: hidden; opacity: 0; /* Hidden by default but functional */
-            pointer-events: none;
+            position: absolute; bottom: 28px; right: 28px;
+            width: min(260px, 30vw); aspect-ratio: 4 / 3;
+            z-index: 20; overflow: hidden; pointer-events: none;
+            border: 1px solid rgba(212, 175, 55, 0.65);
+            border-radius: 12px; background: rgba(0, 0, 0, 0.8);
+            box-shadow: 0 0 28px rgba(212, 175, 55, 0.18);
+            opacity: 0.92;
+        }
+        #webcam-preview { width: 100%; height: 100%; display: block; }
+        #gesture-status {
+            position: absolute; left: 0; right: 0; bottom: 0;
+            padding: 7px 9px; box-sizing: border-box;
+            color: #fceea7; background: rgba(0, 0, 0, 0.68);
+            font: 10px/1.2 Arial, sans-serif; letter-spacing: 1px;
+            text-align: center; text-transform: uppercase;
+        }
+        #photo-selector {
+            position: absolute;
+            right: 28px;
+            bottom: calc(40px + min(195px, 22.5vw));
+            width: min(260px, 30vw);
+            max-height: min(320px, calc(100vh - 290px));
+            z-index: 20; box-sizing: border-box;
+            padding: 10px; overflow: hidden;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 12px; background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(8px); pointer-events: auto;
+        }
+        .photo-selector-header {
+            display: flex; align-items: center; justify-content: space-between;
+            margin-bottom: 8px; color: #fceea7;
+            font: 10px/1 Arial, sans-serif; letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+        #show-tree-btn {
+            padding: 4px 7px; cursor: pointer; color: #d4af37;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 5px; background: transparent; font-size: 9px;
+        }
+        #show-tree-btn:hover { color: #000; background: #d4af37; }
+        .gesture-actions {
+            display: grid; grid-template-columns: 1fr 1fr;
+            gap: 6px; margin-bottom: 8px;
+        }
+        #hand-toggle-btn {
+            width: 100%; min-height: 30px; margin-bottom: 7px;
+            cursor: pointer; color: #071108; background: #d4af37;
+            border: 1px solid #fceea7; border-radius: 5px;
+            font: 9px/1.2 Arial, sans-serif; letter-spacing: 0.8px;
+            text-transform: uppercase; transition: 0.2s ease;
+        }
+        #hand-toggle-btn.is-off {
+            color: #fceea7; background: rgba(153, 0, 0, 0.28);
+            border-color: rgba(255, 120, 120, 0.65);
+        }
+        #hand-toggle-btn:hover { filter: brightness(1.18); }
+        .gesture-action-btn {
+            min-height: 34px; padding: 5px; cursor: pointer; color: #fceea7;
+            border: 1px solid rgba(212, 175, 55, 0.45);
+            border-radius: 5px; background: rgba(212, 175, 55, 0.08);
+            font: 9px/1.25 Arial, sans-serif; letter-spacing: 0.5px;
+            text-transform: uppercase; transition: 0.2s ease;
+        }
+        .gesture-action-btn:hover { color: #000; background: #d4af37; }
+        #photo-list {
+            display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 6px; max-height: min(230px, calc(100vh - 340px));
+            overflow-y: auto; scrollbar-width: thin; scrollbar-color: #8b7023 transparent;
+        }
+        .photo-choice {
+            position: relative; padding: 0; aspect-ratio: 4 / 3;
+            overflow: hidden; cursor: pointer; opacity: 0.45;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 5px; background: #111; transition: 0.2s ease;
+        }
+        .photo-choice.loaded { opacity: 0.82; }
+        .photo-choice:hover, .photo-choice.selected {
+            opacity: 1; border-color: #ffd966;
+            box-shadow: 0 0 10px rgba(255, 217, 102, 0.45);
+        }
+        .photo-choice img { width: 100%; height: 100%; display: block; object-fit: cover; }
+        @media (max-width: 700px) {
+            #webcam-wrapper { width: 150px; right: 12px; bottom: 12px; }
+            #photo-selector {
+                width: 150px; right: 12px; bottom: 135px;
+                max-height: min(260px, calc(100vh - 150px)); padding: 7px;
+            }
+            #photo-list {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                max-height: min(180px, calc(100vh - 205px));
+            }
+            .photo-selector-header { letter-spacing: 0.8px; }
         }
     </style>
     
@@ -125,20 +177,26 @@
 
     <div id="ui-layer">
         <h1></h1>
-        
-        <div class="upload-wrapper">
-            <label class="upload-btn">
-                Thêm ảnh
-                <input type="file" id="file-input" multiple accept="image/*">
-            </label>
-            <div class="hint-text">Nhấn phím 'H' để ẩn các nút điều khiển</div>
-        </div>
     </div>
 
-    <!-- Webcam hidden structure -->
+    <div id="photo-selector">
+        <div class="photo-selector-header">
+            <span>Chọn ảnh</span>
+            <button id="show-tree-btn" type="button">Cây thông</button>
+        </div>
+        <button id="hand-toggle-btn" type="button" aria-pressed="true">Điều khiển tay: Bật</button>
+        <div class="gesture-actions" aria-label="Điều khiển không dùng tay">
+            <button id="pinch-action-btn" class="gesture-action-btn" type="button">Nắm tay<br>Thu cây</button>
+            <button id="open-action-btn" class="gesture-action-btn" type="button">Xòe tay<br>Bung ảnh</button>
+        </div>
+        <div id="photo-list"></div>
+    </div>
+
+    <!-- Webcam preview -->
     <div id="webcam-wrapper">
         <video id="webcam" autoplay playsinline style="display:none;"></video>
         <canvas id="webcam-preview"></canvas>
+        <div id="gesture-status">Đang khởi động camera…</div>
     </div>
 
     <script type="module">
@@ -174,9 +232,9 @@
         const CONFIG = {
             colors: {
                 bg: 0x000000, 
-                champagneGold: 0xffd966, 
-                deepGreen: 0x03180a,     
-                accentRed: 0x990000,     
+                champagneGold: 0xffe27a,
+                deepGreen: 0x0a4f26,
+                accentRed: 0xc2182b,
             },
             particles: {
                 count: 1500,     
@@ -186,6 +244,11 @@
             },
             camera: {
                 z: 50 
+            },
+            handControl: {
+                mirrorX: true,
+                smoothing: 8,
+                deadZone: 0.035
             }
         };
 
@@ -193,7 +256,8 @@
             mode: 'TREE', 
             focusIndex: -1, 
             focusTarget: null,
-            hand: { detected: false, x: 0, y: 0 },
+            handControlEnabled: true,
+            hand: { detected: false, x: 0, y: 0, targetX: 0, targetY: 0 },
             rotation: { x: 0, y: 0 } 
         };
 
@@ -202,6 +266,9 @@
         let clock = new THREE.Clock();
         let particleSystem = []; 
         let photoMeshGroup = new THREE.Group();
+        const photoMeshesByUrl = new Map();
+        const photoButtonsByUrl = new Map();
+        let pendingFocusUrl = null;
         let handLandmarker, video, webcamCanvas, webcamCtx;
         let caneTexture; 
 
@@ -212,9 +279,16 @@
             createTextures();
             createParticles(); 
             createDust();     
+            setupPhotoSelector();
+            IMAGE_LIST.forEach(addPhotoToSceneFromUrl);
             setupPostProcessing();
             setupEvents();
-            await initMediaPipe();
+            try {
+                await initMediaPipe();
+            } catch (error) {
+                document.getElementById('gesture-status').textContent = 'Không thể khởi tạo nhận diện tay';
+                console.warn('Hand tracking unavailable:', error);
+            }
             
             const loader = document.getElementById('loader');
             loader.style.opacity = 0;
@@ -236,7 +310,7 @@
             renderer.setSize(window.innerWidth, window.innerHeight);
             renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
             renderer.toneMapping = THREE.ReinhardToneMapping; 
-            renderer.toneMappingExposure = 2.2; 
+            renderer.toneMappingExposure = 2.3;
             container.appendChild(renderer.domElement);
 
             mainGroup = new THREE.Group();
@@ -249,7 +323,7 @@
         }
 
         function setupLights() {
-            const ambient = new THREE.AmbientLight(0xffffff, 0.6);
+            const ambient = new THREE.AmbientLight(0xffffff, 0.72);
             scene.add(ambient);
 
             const innerLight = new THREE.PointLight(0xffaa00, 2, 20);
@@ -419,9 +493,9 @@
 
             const greenMat = new THREE.MeshStandardMaterial({
                 color: CONFIG.colors.deepGreen,
-                metalness: 0.2, roughness: 0.8,
-                emissive: 0x002200,
-                emissiveIntensity: 0.2 
+                metalness: 0.15, roughness: 0.68,
+                emissive: 0x06381b,
+                emissiveIntensity: 0.32
             });
 
             const redMat = new THREE.MeshPhysicalMaterial({
@@ -528,21 +602,86 @@
 
                     photoMeshGroup.add(group);
                     particleSystem.push(new Particle(group, 'PHOTO', false));
+                    photoMeshesByUrl.set(url, group);
+                    photoButtonsByUrl.get(url)?.classList.add('loaded');
+
+                    if (pendingFocusUrl === url) focusPhotoByUrl(url);
+                }, undefined, () => {
+                    photoButtonsByUrl.get(url)?.classList.add('load-error');
                 });
             }
 
-        function handleImageUpload(e) {
-            const files = e.target.files;
-            if(!files.length) return;
-            Array.from(files).forEach(f => {
-                const reader = new FileReader();
-                reader.onload = (ev) => {
-                    new THREE.TextureLoader().load(ev.target.result, (t) => {
-                        t.colorSpace = THREE.SRGBColorSpace;
-                        addPhotoToScene(t);
-                    });
-                }
-                reader.readAsDataURL(f);
+        function setupPhotoSelector() {
+            IMAGE_LIST.forEach((url, index) => {
+                addPhotoSelectorItem(url, `Ảnh ${String(index + 1).padStart(2, '0')}`);
+            });
+
+            document.getElementById('show-tree-btn').addEventListener('click', () => {
+                pendingFocusUrl = null;
+                STATE.mode = 'TREE';
+                STATE.focusTarget = null;
+                photoButtonsByUrl.forEach(button => button.classList.remove('selected'));
+            });
+            document.getElementById('hand-toggle-btn').addEventListener('click', toggleHandControl);
+            document.getElementById('pinch-action-btn').addEventListener('click', () => {
+                STATE.mode = 'TREE';
+                STATE.focusTarget = null;
+                syncSelectedPhoto(null);
+            });
+            document.getElementById('open-action-btn').addEventListener('click', () => {
+                STATE.mode = 'SCATTER';
+                STATE.focusTarget = null;
+                syncSelectedPhoto(null);
+            });
+        }
+
+        function toggleHandControl() {
+            STATE.handControlEnabled = !STATE.handControlEnabled;
+            if (!STATE.handControlEnabled) STATE.hand.detected = false;
+
+            const button = document.getElementById('hand-toggle-btn');
+            button.classList.toggle('is-off', !STATE.handControlEnabled);
+            button.setAttribute('aria-pressed', String(STATE.handControlEnabled));
+            button.textContent = STATE.handControlEnabled
+                ? 'Điều khiển tay: Bật'
+                : 'Điều khiển tay: Tắt · Dùng chuột';
+        }
+
+        function addPhotoSelectorItem(url, label) {
+            if (photoButtonsByUrl.has(url)) return;
+
+            const button = document.createElement('button');
+            button.type = 'button';
+            button.className = 'photo-choice';
+            button.title = label;
+            button.setAttribute('aria-label', `Mở ${label}`);
+
+            const image = document.createElement('img');
+            image.src = url;
+            image.alt = label;
+            button.appendChild(image);
+            button.addEventListener('click', () => focusPhotoByUrl(url));
+
+            photoButtonsByUrl.set(url, button);
+            document.getElementById('photo-list').appendChild(button);
+        }
+
+        function focusPhotoByUrl(url) {
+            const mesh = photoMeshesByUrl.get(url);
+            if (!mesh) {
+                pendingFocusUrl = url;
+                return;
+            }
+
+            pendingFocusUrl = null;
+            STATE.mode = 'FOCUS';
+            STATE.focusTarget = mesh;
+            syncSelectedPhoto(mesh);
+        }
+
+        function syncSelectedPhoto(mesh) {
+            photoButtonsByUrl.forEach((button, url) => {
+                button.classList.toggle('selected', photoMeshesByUrl.get(url) === mesh);
             });
         }
 
@@ -551,7 +690,7 @@
             video = document.getElementById('webcam');
             webcamCanvas = document.getElementById('webcam-preview');
             webcamCtx = webcamCanvas.getContext('2d');
-            webcamCanvas.width = 160; webcamCanvas.height = 120;
+            webcamCanvas.width = 320; webcamCanvas.height = 240;
 
             const vision = await FilesetResolver.forVisionTasks(
                 "https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.3/wasm"
@@ -566,9 +705,18 @@
             });
             
             if (navigator.mediaDevices?.getUserMedia) {
-                const stream = await navigator.mediaDevices.getUserMedia({ video: true });
-                video.srcObject = stream;
-                video.addEventListener("loadeddata", predictWebcam);
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({
+                        video: { facingMode: "user", width: { ideal: 640 }, height: { ideal: 480 } }
+                    });
+                    video.srcObject = stream;
+                    video.addEventListener("loadeddata", predictWebcam, { once: true });
+                } catch (error) {
+                    document.getElementById('gesture-status').textContent = 'Không truy cập được camera';
+                    console.warn('Camera unavailable:', error);
+                }
+            } else {
+                document.getElementById('gesture-status').textContent = 'Trình duyệt không hỗ trợ camera';
             }
         }
 
@@ -579,6 +727,7 @@
                 if (handLandmarker) {
                     const result = handLandmarker.detectForVideo(video, performance.now());
                     processGestures(result);
+                    drawWebcamPreview(result);
                 }
             }
             requestAnimationFrame(predictWebcam);
@@ -586,10 +735,14 @@
 
         function processGestures(result) {
             if (result.landmarks && result.landmarks.length > 0) {
-                STATE.hand.detected = true;
+                STATE.hand.detected = STATE.handControlEnabled;
                 const lm = result.landmarks[0];
-                STATE.hand.x = (lm[9].x - 0.5) * 2; 
-                STATE.hand.y = (lm[9].y - 0.5) * 2;
+                const handX = CONFIG.handControl.mirrorX ? 1 - lm[9].x : lm[9].x;
+                STATE.hand.targetX = applyDeadZone((handX - 0.5) * 2);
+                STATE.hand.targetY = applyDeadZone((lm[9].y - 0.5) * 2);
+
+                // Keep a photo chosen with the mouse open until the user exits it.
+                if (!STATE.handControlEnabled) return;
 
                 const thumb = lm[4]; const index = lm[8]; const wrist = lm[0];
                 const pinchDist = Math.hypot(thumb.x - index.x, thumb.y - index.y);
@@ -597,23 +750,79 @@
                 let avgDist = 0;
                 tips.forEach(t => avgDist += Math.hypot(t.x - wrist.x, t.y - wrist.y));
                 avgDist /= 4;
+                const isFingerPinch = pinchDist < 0.05 && avgDist > 0.28;
 
-                if (pinchDist < 0.05) {
+                if (isFingerPinch) {
                     if (STATE.mode !== 'FOCUS') {
-                        STATE.mode = 'FOCUS';
                         const photos = particleSystem.filter(p => p.type === 'PHOTO');
-                        if (photos.length) STATE.focusTarget = photos[Math.floor(Math.random()*photos.length)].mesh;
+                        if (photos.length) {
+                            STATE.mode = 'FOCUS';
+                            STATE.focusTarget = photos[Math.floor(Math.random() * photos.length)].mesh;
+                            syncSelectedPhoto(STATE.focusTarget);
+                        }
                     }
                 } else if (avgDist < 0.25) {
                     STATE.mode = 'TREE';
                     STATE.focusTarget = null;
+                    syncSelectedPhoto(null);
                 } else if (avgDist > 0.4) {
                     STATE.mode = 'SCATTER';
                     STATE.focusTarget = null;
+                    syncSelectedPhoto(null);
                 }
             } else {
                 STATE.hand.detected = false;
             }
+        }
+
+        function applyDeadZone(value) {
+            const zone = CONFIG.handControl.deadZone;
+            if (Math.abs(value) < zone) return 0;
+            return Math.sign(value) * (Math.abs(value) - zone) / (1 - zone);
+        }
+
+        const HAND_CONNECTIONS = [
+            [0,1],[1,2],[2,3],[3,4], [0,5],[5,6],[6,7],[7,8],
+            [5,9],[9,10],[10,11],[11,12], [9,13],[13,14],[14,15],[15,16],
+            [13,17],[17,18],[18,19],[19,20], [0,17]
+        ];
+
+        function drawWebcamPreview(result) {
+            const w = webcamCanvas.width;
+            const h = webcamCanvas.height;
+            webcamCtx.clearRect(0, 0, w, h);
+
+            // Mirror both the preview and landmarks so the control feels like a mirror.
+            webcamCtx.save();
+            webcamCtx.translate(w, 0);
+            webcamCtx.scale(-1, 1);
+            webcamCtx.drawImage(video, 0, 0, w, h);
+
+            if (result.landmarks?.length) {
+                const lm = result.landmarks[0];
+                webcamCtx.strokeStyle = '#ffd966';
+                webcamCtx.lineWidth = 2;
+                HAND_CONNECTIONS.forEach(([a, b]) => {
+                    webcamCtx.beginPath();
+                    webcamCtx.moveTo(lm[a].x * w, lm[a].y * h);
+                    webcamCtx.lineTo(lm[b].x * w, lm[b].y * h);
+                    webcamCtx.stroke();
+                });
+                webcamCtx.fillStyle = '#ffffff';
+                lm.forEach(point => {
+                    webcamCtx.beginPath();
+                    webcamCtx.arc(point.x * w, point.y * h, 2.5, 0, Math.PI * 2);
+                    webcamCtx.fill();
+                });
+            }
+            webcamCtx.restore();
+
+            const status = document.getElementById('gesture-status');
+            if (!STATE.handControlEnabled) status.textContent = 'Điều khiển tay đã tắt · Dùng chuột';
+            else if (!result.landmarks?.length) status.textContent = 'Đưa bàn tay vào khung hình';
+            else if (STATE.mode === 'FOCUS') status.textContent = 'Chụm ngón cái + trỏ · Xem ảnh';
+            else if (STATE.mode === 'TREE') status.textContent = 'Nắm tay · Thu cây';
+            else status.textContent = 'Xòe tay · Điều khiển';
         }
 
         function setupEvents() {
@@ -623,15 +832,6 @@
                 renderer.setSize(window.innerWidth, window.innerHeight);
                 composer.setSize(window.innerWidth, window.innerHeight);
             });
-            document.getElementById('file-input').addEventListener('change', handleImageUpload);
-            
-            // Toggle UI logic - ONLY hide controls, keep title
-            window.addEventListener('keydown', (e) => {
-                if (e.key.toLowerCase() === 'h') {
-                    const controls = document.querySelector('.upload-wrapper');
-                    if (controls) controls.classList.toggle('ui-hidden');
-                }
-            });
         }
 
         function animate() {
@@ -640,10 +840,16 @@
 
             // Rotation Logic
             if (STATE.mode === 'SCATTER' && STATE.hand.detected) {
+                STATE.hand.x = THREE.MathUtils.damp(
+                    STATE.hand.x, STATE.hand.targetX, CONFIG.handControl.smoothing, dt
+                );
+                STATE.hand.y = THREE.MathUtils.damp(
+                    STATE.hand.y, STATE.hand.targetY, CONFIG.handControl.smoothing, dt
+                );
                 const targetRotY = STATE.hand.x * Math.PI * 0.9; 
                 const targetRotX = STATE.hand.y * Math.PI * 0.25;
-                STATE.rotation.y += (targetRotY - STATE.rotation.y) * 3.0 * dt;
-                STATE.rotation.x += (targetRotX - STATE.rotation.x) * 3.0 * dt;
+                STATE.rotation.y = THREE.MathUtils.damp(STATE.rotation.y, targetRotY, 5.0, dt);
+                STATE.rotation.x = THREE.MathUtils.damp(STATE.rotation.x, targetRotX, 5.0, dt);
             } else {
                 if(STATE.mode === 'TREE') {
                     STATE.rotation.y += 0.3 * dt;
@@ -659,8 +865,6 @@
             particleSystem.forEach(p => p.update(dt, STATE.mode, STATE.focusTarget));
             composer.render();
         }
-        IMAGE_LIST.forEach(addPhotoToSceneFromUrl);
-
         init();
     </script>
 </body>
